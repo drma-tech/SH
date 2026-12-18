@@ -1,4 +1,4 @@
-using SH.WEB.Api.Module.Cosmos.Authenticated;
+using SH.WEB.Api.Modules.Cosmos.Authenticated;
 
 namespace SH.WEB.Modules.Profile
 {

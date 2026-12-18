@@ -20,7 +20,7 @@
         <MudTextField Label="Caption" Class="mt-3" @bind-Value="caption" Placeholder="Describe what is shown in this photo (optional)"></MudTextField>
     </DialogContent>
     <DialogActions>
-        <MudButton Color="Color.Primary" OnClick="@SavePictureHandle" Variant="Variant.Filled" Size="AppStateStatic.Size" Disabled="!imageLoaded">
+        <MudButton Color="Color.Primary" OnClick="@SavePictureHandle" Variant="Variant.Filled" Disabled="!imageLoaded">
             @Translations.Button.Ok
         </MudButton>
     </DialogActions>

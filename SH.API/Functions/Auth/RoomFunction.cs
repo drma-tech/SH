@@ -24,7 +24,7 @@ public class RoomFunction(CosmosMainRepository repoMain, [FromKeyedServices("Off
 
         var model = await repo.ReadItemAsync<RoomModel>(new PropertyIdentity(PropertyType.Room, roomId), cancellationToken);
 
-        return await req.CreateResponse(model, TtlCache.OneDay, cancellationToken);
+        return await req.CreateResponse(model, TtlCache.OneDay, CacheMode.Private, cancellationToken);
     }
 
     [Function("RoomAdd")]
@@ -119,6 +119,6 @@ public class RoomFunction(CosmosMainRepository repoMain, [FromKeyedServices("Off
 
         var result = await repoMain.Query<RoomProposal>(MainType.Proposal, p => p.RoomId == roomId, null, cancellationToken);
 
-        return await req.CreateResponse(result, TtlCache.OneHour, cancellationToken);
+        return await req.CreateResponse(result, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 }

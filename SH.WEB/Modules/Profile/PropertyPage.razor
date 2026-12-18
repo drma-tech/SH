@@ -217,11 +217,11 @@
                         </MudItem>
                         <MudItem xs="12" sm="6">
                             <FieldSwitch Name="@TranslationProperty.IncomeVerificationRequired" Description="@TranslationProperty.IncomeVerificationRequiredDescription"
-                                         @bind-Value="@property.IncomeVerificationRequired" Disabled="true" CustomInfo="@Translations.Notification.FeatureUnderDevelopment"></FieldSwitch>
+                                         @bind-Value="@property.IncomeVerificationRequired" Disabled="true" CustomInfo="@Translations.Notification.FeatureUnavailableMessage"></FieldSwitch>
                         </MudItem>
                         <MudItem xs="12" sm="6">
                             <FieldSwitch Name="@TranslationProperty.BackgroundCheckRequired" Description="@TranslationProperty.BackgroundCheckRequiredDescription"
-                                         @bind-Value="@property.BackgroundCheckRequired" Disabled="true" CustomInfo="@Translations.Notification.FeatureUnderDevelopment"></FieldSwitch>
+                                         @bind-Value="@property.BackgroundCheckRequired" Disabled="true" CustomInfo="@Translations.Notification.FeatureUnavailableMessage"></FieldSwitch>
                         </MudItem>
                     </MudGrid>
                 </MudStack>
@@ -246,7 +246,7 @@
                                     @item.Caption.Truncate(40)
                                 </MudText>
                             </div>
-                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="AppStateStatic.Size" Color="Color.Error" OnClick="@(() => PhotoRequests.Remove(item))"
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => PhotoRequests.Remove(item))"
                                            Style="position: absolute; top: 10px; right: 10px;" Variant="Variant.Filled" />
                         </div>
                     </Slider>
@@ -262,7 +262,7 @@
                                     @item.Caption.Truncate(40)
                                 </MudText>
                             </div>
-                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="AppStateStatic.Size" Color="Color.Error" OnClick="@(() => DeletePhoto(item))"
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => DeletePhoto(item))"
                                            Style="position: absolute; top: 10px; right: 10px;" Variant="Variant.Filled" />
                         </div>
                     </Slider>
@@ -289,11 +289,11 @@
                                 </MudCardHeader>
                                 <MudCardActions Style="align-self: center;">
                                     <MudTooltip Text="Update">
-                                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="AppStateStatic.Size" Variant="Variant.Filled" Class="me-2" Color="Color.Primary"
+                                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Variant="Variant.Filled" Class="me-2" Color="Color.Primary"
                                                        Href="@($"/{Culture}/room/update/{propertyId}/{room.RoomId}")" />
                                     </MudTooltip>
                                     <MudTooltip Text="Delete">
-                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="AppStateStatic.Size" Variant="Variant.Filled" Color="Color.Error"
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Variant="Variant.Filled" Color="Color.Error"
                                                        OnClick="@(() => Delete(room))" />
                                     </MudTooltip>
                                 </MudCardActions>

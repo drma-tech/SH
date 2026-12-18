@@ -118,18 +118,33 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="modern-matchmaker" xml:space="preserve">
-    <value>Encuentre un socio compatible a través de Smart Matchmaking</value>
+    <value>Encuentre un socio compatible a través del emparejamiento moderno</value>
+  </data>
+  <data name="modern-matchmaker-desc" xml:space="preserve">
+    <value>Descubra una plataforma de emparejamiento moderna para relaciones serias. Encuentre solteros compatibles a través de valores compartidos, personalidad, estilo de vida y objetivos de relación.</value>
   </data>
   <data name="next-spot" xml:space="preserve">
-    <value>Encuentre las mejores ciudades y países para vivir o viajar</value>
+    <value>Encuentre los mejores países y ciudades para vivir o viajar</value>
+  </data>
+  <data name="next-spot-desc" xml:space="preserve">
+    <value>Explora y compara países y ciudades de todo el mundo. Descubra clasificaciones de destinos, seguridad, costo de vida, calidad de vida, clima, movilidad e información sobre viajes.</value>
   </data>
   <data name="shared-home" xml:space="preserve">
-    <value>Alquiler de habitaciones, casas compartidas y comunidad</value>
+    <value>Alquiler de habitaciones y vivienda compartida</value>
+  </data>
+  <data name="shared-home-desc" xml:space="preserve">
+    <value>Encuentra habitaciones en alquiler y apartamentos compartidos. Descubre opciones de vivienda asequibles y comunidades acogedoras donde sentirte como en casa.</value>
   </data>
   <data name="streamingdiscovery" xml:space="preserve">
-    <value>Descubre Películas y Series en Plataformas de Streaming</value>
+    <value>Descubra películas y programas de televisión en plataformas de transmisión</value>
+  </data>
+  <data name="streamingdiscovery-desc" xml:space="preserve">
+    <value>Descubra películas y programas de TV, explore la disponibilidad de transmisión por región, compare calificaciones, explore avances y colecciones seleccionadas y administre su lista de seguimiento.</value>
   </data>
   <data name="webstandards" xml:space="preserve">
     <value>Generador de estándares web para sitios web y PWA</value>
+  </data>
+  <data name="webstandards-desc" xml:space="preserve">
+    <value>Un conjunto de herramientas que ayuda a los desarrolladores a configurar estándares web esenciales para sitios modernos y PWA, como sitemaps, manifiestos, iconos, metadatos SEO y archivos de seguridad.</value>
   </data>
 </root>

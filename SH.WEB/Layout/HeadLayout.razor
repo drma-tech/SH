@@ -34,7 +34,7 @@
     <AuthorizeView>
         <Authorized>
             <MudAvatar>
-                <MudImage Src=@(AppStateStatic.User?.FindFirst(c => c.Type == "avatar")?.Value ?? "images/no-user.webp") onclick="@(() => MenuClick())" Style="cursor: pointer;" Alt="User Avatar"></MudImage>
+                <MudImage Src=@(AppStateStatic.User?.FindFirst(c => c.Type == "avatar")?.Value ?? "images/no-user.webp") @onclick="MenuClick" Style="cursor: pointer;" Alt="User Avatar"></MudImage>
             </MudAvatar>
         </Authorized>
         <NotAuthorized>
@@ -73,13 +73,13 @@
         @* @if (AppStateStatic.IsPremiumUser)
         {
             <MudNavLink Icon="@Icons.Material.Filled.Diamond" OnClick="@OpenSubscription">
-                My Subscription
+                @Translations.Button.MySubscription
             </MudNavLink>
         }
         else
         {
             <MudNavLink Icon="@Icons.Material.Filled.Diamond" OnClick="@OpenSubscription" IconColor="Color.Warning" Style="color: var(--mud-palette-warning)">
-                Unlock Benefits
+                @Translations.Button.UnlockBenefits
             </MudNavLink>
         } *@
 
@@ -126,7 +126,7 @@
             @Translations.Module.Help.MorefromDRMATech
         </MudText>
     </MudDrawerHeader>
-    @foreach (var product in AppInfo.Products)
+    @foreach (var product in AppInfo.GetProducts())
     {
         <MudDivider Style="flex-grow: unset;"></MudDivider>
         <div style="padding: 8px 16px 0px 16px; display: flex; align-items: center;">

@@ -18,11 +18,17 @@ const ignoredErrors = [
 window.sentryOnLoad = function () {
     Sentry.init({
         dsn: window.appConfig?.servicesConfig?.SentryDsn,
-        sendDefaultPii: true, // enable ip
         release: `sh-js@${window.appVersion}`,
         environment: env,
         ignoreErrors: ignoredErrors,
         beforeSend(event) {
+            const frames = event.exception?.values?.flatMap(exception => exception.stacktrace?.frames ?? []) ?? [];
+
+            // Ignore errors originating from browser extensions.
+            if (frames.some(frame => /^(chrome|moz|safari|edge)-extension:\/\//i.test(frame.filename ?? ""))) {
+                return null;
+            }
+
             event.tags = {
                 ...event.tags,
                 "custom.version": window.appVersion,
@@ -83,5 +89,7 @@ function isOpaqueScriptError(event) {
         ...(event.exception?.values ?? []).map(exception => exception.value),
     ];
 
-    return messages.some(message => message === "Script error.");
+    return messages.some(
+        message => typeof message === "string" && message.includes("Script error")
+    );
 }

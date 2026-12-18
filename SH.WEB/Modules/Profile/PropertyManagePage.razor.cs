@@ -2,8 +2,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Components;
 using SH.Common.Models.Property;
 using SH.Common.Models.Property.Core;
-using SH.Common.Translations.Model;
-using SH.WEB.Api.Module.Cosmos.Authenticated;
+using SH.WEB.Api.Modules.Cosmos.Authenticated;
 
 namespace SH.WEB.Modules.Profile
 {
@@ -62,7 +61,7 @@ namespace SH.WEB.Modules.Profile
 
         private async Task VerifyAddress()
         {
-            await ShowWarning(Translations.Notification.FeatureUnderDevelopment);
+            await ShowWarning(Translations.Notification.FeatureUnavailableMessage);
         }
 
         private async Task OnRoomChanged(RoomShort? room)

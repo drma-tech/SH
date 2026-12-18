@@ -2,7 +2,7 @@ using SH.Common.Core.Types;
 
 namespace SH.Common.Models.Auth;
 
-public class AuthLogin(string id) : MainDocument(new MainIdentity(MainType.Login, id))
+public class AuthLogin(string id) : ColdDocument(new ColdIdentity(ColdType.Login, id))
 {
     public string? UserId { get; set; } = id;
     public bool Notified { get; set; }

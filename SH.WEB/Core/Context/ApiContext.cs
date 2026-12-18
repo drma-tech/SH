@@ -1,4 +1,5 @@
-﻿using SH.Common.Models.Auth;
+﻿using SH.Common.Core.Requests;
+using SH.Common.Models.Auth;
 using SH.Common.Models.Index;
 using SH.Common.Models.Property;
 using SH.Common.Models.Subscription;
@@ -23,6 +24,7 @@ namespace SH.WEB.Core.Context
     [JsonSerializable(typeof(PhotoRequest))]
     [JsonSerializable(typeof(RoomProposal))]
     [JsonSerializable(typeof(RoomOccupation))]
+    [JsonSerializable(typeof(RemoveRequest))]
     internal sealed partial class ApiContext : JsonSerializerContext
     {
     }

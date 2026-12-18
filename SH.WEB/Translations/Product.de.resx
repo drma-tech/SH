@@ -118,18 +118,33 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="modern-matchmaker" xml:space="preserve">
-    <value>Finden Sie mit Smart Matchmaking einen kompatiblen Partner</value>
+    <value>Finden Sie einen kompatiblen Partner durch modernes Matchmaking</value>
+  </data>
+  <data name="modern-matchmaker-desc" xml:space="preserve">
+    <value>Entdecken Sie eine moderne Matchmaking-Plattform für ernsthafte Beziehungen. Finden Sie kompatible Singles anhand gemeinsamer Werte, Persönlichkeit, Lebensstil und Beziehungsziele.</value>
   </data>
   <data name="next-spot" xml:space="preserve">
-    <value>Finden Sie die besten Städte und Länder zum Leben oder Reisen</value>
+    <value>Finden Sie die besten Länder und Städte zum Leben oder Reisen</value>
+  </data>
+  <data name="next-spot-desc" xml:space="preserve">
+    <value>Entdecken und vergleichen Sie Länder und Städte weltweit. Entdecken Sie Reiseziel-Rankings, Sicherheit, Lebenshaltungskosten, Lebensqualität, Klima, Mobilität und Reiseeinblicke.</value>
   </data>
   <data name="shared-home" xml:space="preserve">
-    <value>Zimmervermietung, Wohngemeinschaft und Gemeinschaft</value>
+    <value>Zimmervermietung und gemeinschaftliches Wohnen</value>
+  </data>
+  <data name="shared-home-desc" xml:space="preserve">
+    <value>Finden Sie Zimmer und Wohngemeinschaften. Entdecken Sie bezahlbaren Wohnraum und einladende Gemeinschaften, in denen Sie sich zu Hause fühlen können.</value>
   </data>
   <data name="streamingdiscovery" xml:space="preserve">
-    <value>Entdecken Sie Filme und Serien auf Streaming-Plattformen</value>
+    <value>Entdecken Sie Filme und Fernsehsendungen auf verschiedenen Streaming-Plattformen</value>
+  </data>
+  <data name="streamingdiscovery-desc" xml:space="preserve">
+    <value>Entdecken Sie Filme und Fernsehsendungen, erkunden Sie die Streaming-Verfügbarkeit nach Region, vergleichen Sie Bewertungen, durchsuchen Sie Trailer und kuratierte Sammlungen und verwalten Sie Ihre Beobachtungsliste.</value>
   </data>
   <data name="webstandards" xml:space="preserve">
     <value>Webstandards-Generator für Websites und PWAs</value>
+  </data>
+  <data name="webstandards-desc" xml:space="preserve">
+    <value>Ein Toolkit, mit dem Entwickler wichtige Webstandards für moderne Websites und PWAs einrichten können, darunter Sitemaps, Manifeste, Icons, SEO-Metadaten und Sicherheitsdateien.</value>
   </data>
 </root>

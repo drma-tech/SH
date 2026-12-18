@@ -1,6 +1,5 @@
 ﻿using Newtonsoft.Json;
 using SH.Common.Core.Types;
-using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SH.Common.Models.Auth;
@@ -8,12 +7,9 @@ namespace SH.Common.Models.Auth;
 public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.Principal, id))
 {
     public string? UserId { get; set; } = id;
-    public string? DisplayName { get; set; }
-    [DataType(DataType.EmailAddress)] public string? Email { get; set; }
     public string? StripeCustomerId { get; set; }
 
     public ISet<AuthSubscription> Subscriptions { get; set; } = new HashSet<AuthSubscription>();
-    public ISet<Event> Events { get; set; } = new HashSet<Event>();
 
     public AuthSubscription? GetActiveSubscription()
     {
@@ -25,7 +21,7 @@ public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.
         var sub = Subscriptions.SingleOrDefault(s => string.Equals(s.SubscriptionId, id, StringComparison.Ordinal));
         if (sub != null) return sub;
 
-        sub = Subscriptions.OrderBy(p => p.CreatedAt).LastOrDefault(p => p.Provider == provider) ?? throw new NotificationException("No subscriptions found.");
+        sub = Subscriptions.OrderBy(p => p.CreatedAt).LastOrDefault(p => p.Provider == provider) ?? throw new NotificationException("No subscriptions were found.");
         sub.SubscriptionId = id;
         return sub;
     }
@@ -42,7 +38,7 @@ public class AuthPrincipal(string? id) : MainDocument(new MainIdentity(MainType.
 
     public void UpdateSubscription(AuthSubscription subscription, bool validateId = true)
     {
-        if (validateId && subscription.SubscriptionId.Empty()) throw new UnhandledException("subscription id is null");
+        if (validateId && subscription.SubscriptionId.Empty()) throw new InvestigationException("subscription id is null");
 
         var sub = Subscriptions.SingleOrDefault(sub => string.Equals(sub.SubscriptionId, subscription.SubscriptionId, StringComparison.Ordinal))
             ?? throw new NotificationException("Subscription not found.");
@@ -84,23 +80,13 @@ public class AuthSubscription : EqualityBase<AuthSubscription>
         return Provider switch
         {
             PaymentProvider.Paddle => Active,
-            PaymentProvider.Microsoft => false,
-            PaymentProvider.Google => false,
+            PaymentProvider.Microsoft => false, //not implemented yet
+            PaymentProvider.Google => false, //not implemented yet
             PaymentProvider.Apple => ExpiresDate.HasValue && ExpiresDate.Value.AddMinutes(5) > DateTimeOffset.UtcNow,
             PaymentProvider.Stripe => Active,
-            _ => throw new UnhandledException("invalid provider"),
+            _ => throw new InvestigationException("invalid provider"),
         };
     }
 
     protected override object?[] EqualityValues => [SubscriptionId, SessionId];
-}
-
-public class Event(string? origin, string? description, string? ip) : EqualityBase<Event>
-{
-    public string? Origin { get; set; } = origin;
-    public DateTimeOffset Date { get; set; } = DateTimeOffset.UtcNow;
-    public string? Description { get; set; } = description;
-    public string? Ip { get; set; } = ip;
-
-    protected override object?[] EqualityValues => [Origin, Date];
 }

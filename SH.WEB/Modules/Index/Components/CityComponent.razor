@@ -6,7 +6,7 @@
     <MudChipSet T="CityIndexItem" SelectedValue="@Value" SelectedValueChanged="ValueChanged" CheckMark="true" SelectionMode="@SelectionMode.SingleSelection">
         @foreach (var item in ctx.Cities ?? new HashSet<CityIndexItem>())
         {
-            <MudChip T="CityIndexItem" Size="AppStateStatic.Size" Value="@item" Variant="Variant.Outlined">
+            <MudChip T="CityIndexItem" Value="@item" Variant="Variant.Outlined">
                 @item.CityName
             </MudChip>
         }

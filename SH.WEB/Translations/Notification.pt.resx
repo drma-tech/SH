@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AdBlockerDetected" xml:space="preserve">
-    <value>AdBlocker detectado. Por favor, considere colocar nosso aplicativo na lista de permissões para nos apoiar. Obrigado!</value>
+    <value>Bloqueador de anúncios detectado. Considere adicionar nosso aplicativo à lista de permissões para nos apoiar. Obrigado!</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Esta plataforma ainda está em desenvolvimento. Alguns módulos podem estar parcialmente funcionais ou ainda não implementados.</value>
@@ -129,17 +129,17 @@
   <data name="ConfirmDelete" xml:space="preserve">
     <value>Esta ação não pode ser desfeita. Confirmar a exclusão deste item?</value>
   </data>
-  <data name="ExternalWebsiteNotice" xml:space="preserve">
+  <data name="ExternalWebsiteMessage" xml:space="preserve">
+    <value>Você está saindo de {0} e abrindo um site externo:</value>
+  </data>
+  <data name="ExternalWebsiteTitle" xml:space="preserve">
     <value>Aviso de site externo</value>
   </data>
   <data name="FeatureUnavailableDescription" xml:space="preserve">
-    <value>Aguarde novidades...</value>
+    <value>Fique atento às novidades.</value>
   </data>
   <data name="FeatureUnavailableMessage" xml:space="preserve">
-    <value>Em desenvolvimento</value>
-  </data>
-  <data name="FeatureUnderDevelopment" xml:space="preserve">
-    <value>Este recurso ainda está em desenvolvimento. Fique ligado nas atualizações.</value>
+    <value>Este recurso está em desenvolvimento.</value>
   </data>
   <data name="No" xml:space="preserve">
     <value>Não</value>
@@ -169,7 +169,7 @@
     <value>Carregando...</value>
   </data>
   <data name="RenderControlNoData" xml:space="preserve">
-    <value>Dados não disponíveis</value>
+    <value>Não há dados para exibir</value>
   </data>
   <data name="SpamLike" xml:space="preserve">
     <value>A descrição contém conteúdo suspeito ou semelhante a spam.</value>
@@ -181,6 +181,6 @@
     <value>Sim</value>
   </data>
   <data name="YouMustLogged" xml:space="preserve">
-    <value>Você deve estar logado</value>
+    <value>Você precisa estar logado para continuar.</value>
   </data>
 </root>

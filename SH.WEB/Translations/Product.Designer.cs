@@ -61,7 +61,7 @@ namespace SH.WEB.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Find a compatible partner through Smart Matchmaking.
+        ///   Looks up a localized string similar to Find a Compatible Partner Through Modern Matchmaking.
         /// </summary>
         public static string modern_matchmaker {
             get {
@@ -70,7 +70,16 @@ namespace SH.WEB.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Find the Best Cities and Countries to Live or Travel.
+        ///   Looks up a localized string similar to Discover a modern matchmaking platform for serious relationships. Find compatible singles through shared values, personality, lifestyle, and relationship goals..
+        /// </summary>
+        public static string modern_matchmaker_desc {
+            get {
+                return ResourceManager.GetString("modern-matchmaker-desc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Find the Best Countries and Cities to Live or Travel.
         /// </summary>
         public static string next_spot {
             get {
@@ -79,7 +88,16 @@ namespace SH.WEB.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Room rentals, shared homes and community.
+        ///   Looks up a localized string similar to Explore and compare countries and cities worldwide. Discover destination rankings, safety, cost of living, quality of life, climate, mobility and travel insights..
+        /// </summary>
+        public static string next_spot_desc {
+            get {
+                return ResourceManager.GetString("next-spot-desc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Room Rentals and Shared Living.
         /// </summary>
         public static string shared_home {
             get {
@@ -88,11 +106,29 @@ namespace SH.WEB.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Discover Movies and Series on Streaming Platforms.
+        ///   Looks up a localized string similar to Find rooms for rent and shared apartments. Discover affordable housing and welcoming communities where you can feel at home..
+        /// </summary>
+        public static string shared_home_desc {
+            get {
+                return ResourceManager.GetString("shared-home-desc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discover Movies and TV Shows Across Streaming Platforms.
         /// </summary>
         public static string streamingdiscovery {
             get {
                 return ResourceManager.GetString("streamingdiscovery", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Discover movies and TV shows, explore streaming availability by region, compare ratings, browse trailers and curated collections, and manage your watchlist..
+        /// </summary>
+        public static string streamingdiscovery_desc {
+            get {
+                return ResourceManager.GetString("streamingdiscovery-desc", resourceCulture);
             }
         }
         
@@ -102,6 +138,15 @@ namespace SH.WEB.Translations {
         public static string webstandards {
             get {
                 return ResourceManager.GetString("webstandards", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A toolkit that helps developers configure essential web standards, including sitemaps, manifests, icons, SEO tags, and security files, for modern websites and PWAs..
+        /// </summary>
+        public static string webstandards_desc {
+            get {
+                return ResourceManager.GetString("webstandards-desc", resourceCulture);
             }
         }
     }

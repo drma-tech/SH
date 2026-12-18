@@ -1,6 +1,5 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using SH.API.Core.Auth;
 using SH.Common.Core.Types;
 
 namespace SH.API.Functions.Auth;
@@ -15,7 +14,7 @@ public class ProfileFunction(CosmosMainRepository repo)
 
         var model = await repo.ReadItemAsync<ProfileModel>(new MainIdentity(MainType.Profile, userId), cancellationToken);
 
-        return await req.CreateResponse(model, TtlCache.OneDay, cancellationToken);
+        return await req.CreateResponse(model, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 
     [Function("ProfileUpdate")]
@@ -27,6 +26,6 @@ public class ProfileFunction(CosmosMainRepository repo)
 
         var result = await repo.UpsertItemAsync(body);
 
-        return await req.CreateResponse(result, TtlCache.OneHour, cancellationToken);
+        return await req.CreateResponse(result, TtlCache.OneHour, CacheMode.Private, cancellationToken);
     }
 }

@@ -1,11 +1,10 @@
-﻿using Microsoft.Azure.Functions.Worker;
+using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using SH.API.Core.Auth;
 using SH.API.Core.Models;
-using System.Collections.Specialized;
 using System.Globalization;
 using System.Net;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using System.Web;
 
 namespace SH.API.Core;
@@ -18,22 +17,22 @@ public static class HttpRequestDataExtensions
 
         var currentUserId = await req.GetUserIdAsync();
 
-        if (!string.Equals(currentUserId, requestedUserId.RemovePrefix(), StringComparison.OrdinalIgnoreCase)) throw new NotificationException("User not validated");
+        if (!string.Equals(currentUserId, requestedUserId.RemovePrefix(), StringComparison.OrdinalIgnoreCase)) throw new NotificationException("The requested user could not be validated.");
     }
 
     public static async Task<T> GetBody<T>(this HttpRequestData req, CancellationToken cancellationToken) where T : class
     {
         req.Body.Position = 0; //in case of a previous read
-        return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken) ?? throw new NotificationException("body not present");
+        return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken) ?? throw new NotificationException("The request body is missing.");
     }
 
-    public static async Task<T> GetRequest<T>(this HttpRequestData req, CancellationToken cancellationToken) where T : RequestBase
+    public static async Task<T?> GetRequest<T>(this HttpRequestData req, CancellationToken cancellationToken) where T : RequestBase
     {
         req.Body.Position = 0; //in case of a previous read
-        return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken) ?? throw new NotificationException("body not present");
+        return await JsonSerializer.DeserializeAsync<T>(req.Body, cancellationToken: cancellationToken);
     }
 
-    public static async Task<HttpResponseData> CreateResponse<T>(this HttpRequestData req, T? doc, TtlCache? maxAge, CancellationToken cancellationToken) where T : class
+    public static async Task<HttpResponseData> CreateResponse<T>(this HttpRequestData req, T? doc, TtlCache? maxAge, CacheMode mode, CancellationToken cancellationToken) where T : class
     {
         var response = req.CreateResponse();
 
@@ -47,12 +46,22 @@ public static class HttpRequestDataExtensions
             response.StatusCode = HttpStatusCode.NoContent;
         }
 
-        if (maxAge.HasValue) response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"public, max-age={(int)maxAge}"));
+        if (maxAge.HasValue)
+        {
+            var cacheControl = mode switch
+            {
+                CacheMode.NoCache => "no-cache",
+                CacheMode.Private => "private",
+                CacheMode.Public => "public",
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, message: null),
+            };
+            response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{cacheControl}, max-age={(int)maxAge}"));
+        }
 
         return response;
     }
 
-    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, string? text, TtlCache? maxAge, CancellationToken cancellationToken)
+    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, string? text, TtlCache? maxAge, CacheMode mode, CancellationToken cancellationToken)
     {
         var response = req.CreateResponse();
 
@@ -67,12 +76,22 @@ public static class HttpRequestDataExtensions
             response.StatusCode = HttpStatusCode.NoContent;
         }
 
-        if (maxAge.HasValue) response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"public, max-age={(int)maxAge}"));
+        if (maxAge.HasValue)
+        {
+            var cacheControl = mode switch
+            {
+                CacheMode.NoCache => "no-cache",
+                CacheMode.Private => "private",
+                CacheMode.Public => "public",
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, message: null),
+            };
+            response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{cacheControl}, max-age={(int)maxAge}"));
+        }
 
         return response;
     }
 
-    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, Stream? stream, TtlCache? maxAge, CancellationToken cancellationToken)
+    public static async Task<HttpResponseData> CreateResponse(this HttpRequestData req, Stream? stream, TtlCache? maxAge, CacheMode mode, CancellationToken cancellationToken)
     {
         var response = req.CreateResponse();
 
@@ -87,7 +106,17 @@ public static class HttpRequestDataExtensions
             response.StatusCode = HttpStatusCode.NoContent;
         }
 
-        if (maxAge.HasValue) response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"public, max-age={(int)maxAge}"));
+        if (maxAge.HasValue)
+        {
+            var cacheControl = mode switch
+            {
+                CacheMode.NoCache => "no-cache",
+                CacheMode.Private => "private",
+                CacheMode.Public => "public",
+                _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, message: null),
+            };
+            response.Headers.Add("Cache-Control", string.Create(CultureInfo.InvariantCulture, $"{cacheControl}, max-age={(int)maxAge}"));
+        }
 
         return response;
     }
@@ -106,15 +135,36 @@ public static class HttpRequestDataExtensions
         return response;
     }
 
-    public static StringDictionary GetQueryParameters(this HttpRequestData req)
+    public static string? GetQueryParameter(this HttpRequestData req, string name, string? pattern = null, string[]? allowedValues = null, bool positiveInteger = false, bool required = true)
     {
         var valueCollection = HttpUtility.ParseQueryString(req.Url.Query);
+        var value = valueCollection[name];
 
-        var dictionary = new StringDictionary();
-        foreach (var key in valueCollection.AllKeys.Where(p => p.NotEmpty()))
-            dictionary.Add(key!.ToLowerInvariant(), valueCollection[key]);
+        value.ValidateParameter(name, pattern, allowedValues, positiveInteger, required);
 
-        return dictionary;
+        return value;
+    }
+
+    public static void ValidateParameter(this string? value, string name, string? pattern = null, string[]? allowedValues = null, bool positiveInteger = false, bool required = true)
+    {
+        if (value.Empty())
+        {
+            if (required)
+                throw new NotificationException($"Missing required parameter '{name}'.");
+            return;
+        }
+
+        if (allowedValues != null)
+        {
+            value = allowedValues.FirstOrDefault(x => string.Equals(x, value, StringComparison.OrdinalIgnoreCase)) ??
+                throw new NotificationException($"Invalid parameter '{name}'. Allowed values are {string.Join(", ", allowedValues.Select(x => $"'{x}'"))}.");
+        }
+
+        if (pattern.NotEmpty() && !Regex.IsMatch(value, pattern, RegexOptions.CultureInvariant, TimeSpan.FromSeconds(1)))
+            throw new NotificationException($"Invalid parameter '{name}'. Expected format: {pattern}.");
+
+        if (positiveInteger && (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var number) || number <= 0))
+            throw new NotificationException($"Invalid parameter '{name}'. Expected a positive integer.");
     }
 
     public static void LogError(this HttpRequestData req, Exception? ex)
@@ -128,12 +178,11 @@ public static class HttpRequestDataExtensions
 
         var log = new LogModel
         {
-            Params = string.Join('|', valueCollection.AllKeys.Select(key => $"{key}={req.GetQueryParameters()[key!]}")),
+            Params = string.Join('|', valueCollection.AllKeys.Select(key => $"{key}={valueCollection[key]}")),
             AppVersion = version,
-            Ip = req.GetUserIP(includePort: false),
         };
 
-        logger.Error(ex, log.Params, log.AppVersion, log.Ip);
+        logger.Error(ex, log.Params, log.AppVersion);
     }
 
     public static void LogWarning(this HttpRequestData req, string? message)
@@ -146,18 +195,17 @@ public static class HttpRequestDataExtensions
         var log = new LogModel
         {
             Message = message,
-            Params = string.Join('|', valueCollection.AllKeys.Select(key => $"{key}={req.GetQueryParameters()[key!]}")),
+            Params = string.Join('|', valueCollection.AllKeys.Select(key => $"{key}={valueCollection[key]}")),
             AppVersion = version,
-            Ip = req.GetUserIP(includePort: false),
         };
 
-        logger.Warning(log.Message, log.Params, log.AppVersion, log.Ip);
+        logger.Warning(log.Message, log.Params, log.AppVersion);
     }
 
     /// <summary>
     /// Ideally, wait two weeks before forcing a version (this gives most users time to update naturally).
     /// </summary>
-    private static readonly DateOnly MinimumSupportedVersion = new(2026, 08, 31);
+    private static readonly DateOnly MinimumSupportedVersion = new(2026, 12, 09);
 
     public static bool IsOutdated(string? version)
     {

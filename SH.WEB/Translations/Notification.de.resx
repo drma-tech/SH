@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="AdBlockerDetected" xml:space="preserve">
-    <value>AdBlocker erkannt. Bitte erwägen Sie, unsere App auf die Whitelist zu setzen, um uns zu unterstützen. Danke schön!</value>
+    <value>Adblocker erkannt. Bitte fügen Sie unsere App zur Ausnahmeliste hinzu, um uns zu unterstützen. Vielen Dank!</value>
   </data>
   <data name="Beta" xml:space="preserve">
     <value>Diese Plattform befindet sich noch in der Entwicklung. Einige Module sind möglicherweise teilweise funktionsfähig oder noch nicht implementiert.</value>
@@ -129,17 +129,17 @@
   <data name="ConfirmDelete" xml:space="preserve">
     <value>Diese Aktion kann nicht rückgängig gemacht werden. Löschen dieses Elements bestätigen?</value>
   </data>
-  <data name="ExternalWebsiteNotice" xml:space="preserve">
+  <data name="ExternalWebsiteMessage" xml:space="preserve">
+    <value>Sie verlassen {0} und öffnen eine externe Website:</value>
+  </data>
+  <data name="ExternalWebsiteTitle" xml:space="preserve">
     <value>Hinweis zur externen Website</value>
   </data>
   <data name="FeatureUnavailableDescription" xml:space="preserve">
-    <value>Warten Sie auf Neuigkeiten...</value>
+    <value>Bleiben Sie auf dem Laufenden.</value>
   </data>
   <data name="FeatureUnavailableMessage" xml:space="preserve">
-    <value>In Entwicklung</value>
-  </data>
-  <data name="FeatureUnderDevelopment" xml:space="preserve">
-    <value>Diese Funktion befindet sich noch in der Entwicklung. Bleiben Sie dran für Updates.</value>
+    <value>Diese Funktion befindet sich in Entwicklung.</value>
   </data>
   <data name="No" xml:space="preserve">
     <value>Nein</value>
@@ -169,7 +169,7 @@
     <value>Laden...</value>
   </data>
   <data name="RenderControlNoData" xml:space="preserve">
-    <value>Daten nicht verfügbar</value>
+    <value>Keine Daten zum Anzeigen</value>
   </data>
   <data name="SpamLike" xml:space="preserve">
     <value>Die Beschreibung enthält verdächtige oder Spam-ähnliche Inhalte.</value>
@@ -181,6 +181,6 @@
     <value>Ja</value>
   </data>
   <data name="YouMustLogged" xml:space="preserve">
-    <value>Sie müssen angemeldet sein</value>
+    <value>Sie müssen angemeldet sein, um fortzufahren.</value>
   </data>
 </root>

@@ -1,4 +1,4 @@
-﻿namespace SH.Common.Models.Subscription;
+namespace SH.Common.Models.Subscription;
 
 public class PaymentConfigurations
 {

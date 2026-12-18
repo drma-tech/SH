@@ -2,7 +2,6 @@ using FluentValidation;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.DependencyInjection;
-using SH.API.Core.Auth;
 using SH.API.Repository.Core;
 using SH.Common.Core.Types;
 using SH.Common.Models.Index;
@@ -28,7 +27,7 @@ public class PropertyFunction(CosmosMainRepository repoMain, [FromKeyedServices(
 
         var model = await repo.ReadItemAsync<PropertyModel>(new PropertyIdentity(PropertyType.Property, propertyId), cancellationToken);
 
-        return await req.CreateResponse(model, TtlCache.OneDay, cancellationToken);
+        return await req.CreateResponse(model, TtlCache.OneDay, CacheMode.Private, cancellationToken);
     }
 
     [Function("PropertyAdd")]
@@ -163,7 +162,7 @@ public class PropertyFunction(CosmosMainRepository repoMain, [FromKeyedServices(
         }
 
         //todo: update all members of the property to be public
-        var profile = await repoMain.ReadItemAsync<ProfileModel>(new MainIdentity(MainType.Profile, userId), cancellationToken) ?? throw new UnhandledException("Profile is null");
+        var profile = await repoMain.ReadItemAsync<ProfileModel>(new MainIdentity(MainType.Profile, userId), cancellationToken) ?? throw new InvestigationException("Profile is null");
         var prop = profile.Properties.Single(p => string.Equals(p.PropertyId, propertyId, StringComparison.Ordinal));
         prop.IsPublic = true;
 
@@ -182,7 +181,7 @@ public class PropertyFunction(CosmosMainRepository repoMain, [FromKeyedServices(
         await repoOn.DeleteItemAsync<PropertyModel>(new PropertyIdentity(PropertyType.Property, propertyId));
 
         //todo: update all members of the property to be private
-        var profile = await repoMain.ReadItemAsync<ProfileModel>(new MainIdentity(MainType.Profile, userId), cancellationToken) ?? throw new UnhandledException("Profile is null");
+        var profile = await repoMain.ReadItemAsync<ProfileModel>(new MainIdentity(MainType.Profile, userId), cancellationToken) ?? throw new InvestigationException("Profile is null");
         var prop = profile.Properties.Single(p => string.Equals(p.PropertyId, propertyId, StringComparison.Ordinal));
         prop.IsPublic = false;
 

@@ -8,7 +8,7 @@
     <MudChipSet T="StateIndexItem" SelectedValue="@Value" SelectedValueChanged="ValueChanged" CheckMark="true" SelectionMode="@SelectionMode.SingleSelection">
         @foreach (var item in ctx.States ?? new HashSet<StateIndexItem>())
         {
-            <MudChip T="StateIndexItem" Size="AppStateStatic.Size" Value="@item" Variant="Variant.Outlined">
+            <MudChip T="StateIndexItem" Value="@item" Variant="Variant.Outlined">
                 @item.StateName
             </MudChip>
         }

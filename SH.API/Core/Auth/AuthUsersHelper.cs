@@ -2,6 +2,7 @@
 using Microsoft.Azure.Functions.Worker.Http;
 using System.Globalization;
 using System.Security.Claims;
+using System.Text.Json;
 
 namespace SH.API.Core.Auth;
 
@@ -13,7 +14,7 @@ public static class AuthUsersHelper
 
         var id = principal?.Claims.FirstOrDefault(w => string.Equals(w.Type, "user_id", StringComparison.OrdinalIgnoreCase))?.Value;
 
-        return id ?? throw new UnhandledException("unauthenticated user");
+        return id ?? throw new UnauthorizedAccessException("unauthenticated user");
     }
 
     public static async Task<string> GetUserEmailAsync(this HttpRequestData req)
@@ -22,7 +23,16 @@ public static class AuthUsersHelper
 
         var email = principal?.Claims.FirstOrDefault(w => string.Equals(w.Type, "email", StringComparison.OrdinalIgnoreCase))?.Value;
 
-        return email ?? throw new UnhandledException("unauthenticated user");
+        return email ?? throw new UnauthorizedAccessException("unauthenticated user");
+    }
+
+    public static async Task<string> GetDisplayNameAsync(this HttpRequestData req)
+    {
+        var principal = await req.ParseAndValidateJwtAsync();
+
+        var displayName = principal?.Claims.FirstOrDefault(w => string.Equals(w.Type, "name", StringComparison.OrdinalIgnoreCase))?.Value;
+
+        return displayName ?? throw new UnauthorizedAccessException("unauthenticated user");
     }
 
     public static string? GetUserIP(this HttpRequestData req, bool includePort)
@@ -65,6 +75,16 @@ public static class AuthUsersHelper
         return CultureInfo.GetCultureInfo(language);
     }
 
+    public static async Task ValidateAdminAsync(this HttpRequestData req)
+    {
+        var principal = await req.ParseAndValidateJwtAsync() ?? throw new UnauthorizedAccessException("unauthorized");
+
+        if (!principal.IsInRole("administrator"))
+        {
+            throw new UnauthorizedAccessException("forbidden");
+        }
+    }
+
     private static async Task<ClaimsPrincipal?> ParseAndValidateJwtAsync(this HttpRequestData req)
     {
         if (req.Headers.TryGetValues("X-Clerk-Token", out var headerClerk))
@@ -73,14 +93,15 @@ public static class AuthUsersHelper
 
             if (!string.IsNullOrEmpty(authHeader) && authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
             {
-                var token = authHeader.Substring("Bearer ".Length);
+                var token = authHeader["Bearer ".Length..];
+
+                string[] authorizedParties = string.Equals(Environment.GetEnvironmentVariable("AZURE_FUNCTIONS_ENVIRONMENT"), "Development", StringComparison.OrdinalIgnoreCase)
+                    ? ["https://localhost:7007", "https://shared-home.com"]
+                    : ["https://shared-home.com"];
 
                 var options = new VerifyTokenOptions(
                     secretKey: ApiStartup.Configurations.ClerkAuth?.SecretKey,
-                    authorizedParties: [
-                        "https://localhost:7007",
-                        "https://shared-home.com",
-                    ],
+                    authorizedParties: authorizedParties,
                     clockSkewInMs: 10_000
                 );
 
@@ -90,7 +111,25 @@ public static class AuthUsersHelper
                 {
                     new("user_id", result.Claims.FirstOrDefault(c => string.Equals(c.Type, ClaimTypes.NameIdentifier, StringComparison.OrdinalIgnoreCase))?.Value ?? ""),
                     new("email", result.Claims.FirstOrDefault(c => string.Equals(c.Type, ClaimTypes.Email, StringComparison.OrdinalIgnoreCase))?.Value ?? ""),
+                    new("name", result.Claims.FirstOrDefault(c => string.Equals(c.Type, "name", StringComparison.OrdinalIgnoreCase))?.Value ?? ""),
                 };
+
+                var metadata = result.Claims.FirstOrDefault(c => string.Equals(c.Type, "metadata", StringComparison.OrdinalIgnoreCase))?.Value;
+
+                if (metadata is not null)
+                {
+                    using var document = JsonDocument.Parse(metadata);
+
+                    if (document.RootElement.TryGetProperty("role", out var role))
+                    {
+                        var roleValue = role.GetString();
+
+                        if (!string.IsNullOrWhiteSpace(roleValue))
+                        {
+                            claims.Add(new Claim(ClaimTypes.Role, roleValue));
+                        }
+                    }
+                }
 
                 return new ClaimsPrincipal(new ClaimsIdentity(claims, "clerk"));
             }

@@ -118,18 +118,33 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="modern-matchmaker" xml:space="preserve">
-    <value>Find a compatible partner through Smart Matchmaking</value>
+    <value>Find a Compatible Partner Through Modern Matchmaking</value>
+  </data>
+  <data name="modern-matchmaker-desc" xml:space="preserve">
+    <value>Discover a modern matchmaking platform for serious relationships. Find compatible singles through shared values, personality, lifestyle, and relationship goals.</value>
   </data>
   <data name="next-spot" xml:space="preserve">
-    <value>Find the Best Cities and Countries to Live or Travel</value>
+    <value>Find the Best Countries and Cities to Live or Travel</value>
+  </data>
+  <data name="next-spot-desc" xml:space="preserve">
+    <value>Explore and compare countries and cities worldwide. Discover destination rankings, safety, cost of living, quality of life, climate, mobility and travel insights.</value>
   </data>
   <data name="shared-home" xml:space="preserve">
-    <value>Room rentals, shared homes and community</value>
+    <value>Room Rentals and Shared Living</value>
+  </data>
+  <data name="shared-home-desc" xml:space="preserve">
+    <value>Find rooms for rent and shared apartments. Discover affordable housing and welcoming communities where you can feel at home.</value>
   </data>
   <data name="streamingdiscovery" xml:space="preserve">
-    <value>Discover Movies and Series on Streaming Platforms</value>
+    <value>Discover Movies and TV Shows Across Streaming Platforms</value>
+  </data>
+  <data name="streamingdiscovery-desc" xml:space="preserve">
+    <value>Discover movies and TV shows, explore streaming availability by region, compare ratings, browse trailers and curated collections, and manage your watchlist.</value>
   </data>
   <data name="webstandards" xml:space="preserve">
     <value>Web Standards Generator for Websites and PWAs</value>
+  </data>
+  <data name="webstandards-desc" xml:space="preserve">
+    <value>A toolkit that helps developers configure essential web standards, including sitemaps, manifests, icons, SEO tags, and security files, for modern websites and PWAs.</value>
   </data>
 </root>

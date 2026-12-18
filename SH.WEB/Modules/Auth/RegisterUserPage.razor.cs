@@ -19,9 +19,9 @@ namespace SH.WEB.Modules.Auth
                     {
                         //wait the user answer the terms of use (call CreateAccount)
                     }
-                    else //just do login
+                    else //just do login (not a regular flow)
                     {
-                        await RegisterLogin(firstAccess: false);
+                        await RegisterLogin(registerLogin: true);
                     }
                 }
                 else
@@ -42,23 +42,18 @@ namespace SH.WEB.Modules.Auth
                 if (AppStateStatic.Principal != null) throw new InvalidOperationException("Principal is already set.");
                 if (AppStateStatic.User == null) throw new InvalidOperationException("User is null.");
 
-                AppStateStatic.Principal = new AuthPrincipal(AppStateStatic.UserId)
-                {
-                    DisplayName = AppStateStatic.User.FindFirst("name")?.Value,
-                    Email = AppStateStatic.User.FindFirst("email")?.Value,
-                };
-
-                if (_terms1)
-                {
-                    AppStateStatic.Principal.Events.Add(new Event(AppInfo.Title, "Terms of use accepted.", ip: null));
-                }
+                AppStateStatic.Principal = new AuthPrincipal(AppStateStatic.UserId);
 
                 var platform = await AppStateStatic.GetPlatform(JsRuntime, Cts.Token);
                 var country = await AppStateStatic.GetCountry(IpInfoApi, JsRuntime, Cts.Token);
 
                 AppStateStatic.Principal = await PrincipalApi.Add(AppStateStatic.Principal, platform, country, Cts.Token) ?? throw new InvalidOperationException("Failed to create principal.");
 
-                await RegisterLogin(firstAccess: true);
+                //principal add already register login (so ignore RegisterLogin on MainLayout)
+                var now = DateTimeOffset.UtcNow;
+                AppStateStatic.LastAccess = now;
+
+                await RegisterLogin(registerLogin: false);
             }
             catch (Exception ex)
             {
@@ -66,9 +61,9 @@ namespace SH.WEB.Modules.Auth
             }
         }
 
-        private async Task RegisterLogin(bool firstAccess)
+        private async Task RegisterLogin(bool registerLogin)
         {
-            if (!firstAccess)
+            if (registerLogin)
             {
                 var platform = await AppStateStatic.GetPlatform(JsRuntime, Cts.Token);
                 var country = await AppStateStatic.GetCountry(IpInfoApi, JsRuntime, Cts.Token);
@@ -79,13 +74,20 @@ namespace SH.WEB.Modules.Auth
             Navigation.NavigateTo($"/{Culture}/account");
         }
 
-        private async Task Logout()
+        private async Task CancelAndLogout()
         {
-            await JsRuntime.Clerk().SignOutAsync(Cts.Token);
+            try
+            {
+                await PrincipalApi.RemoveClerk(Cts.Token);
+            }
+            finally
+            {
+                await JsRuntime.Clerk().SignOutAsync(Cts.Token);
 
-            Navigation.NavigateTo($"/{Culture}");
+                Navigation.NavigateTo($"/{Culture}");
 
-            await JsRuntime.Utils().ClearAllStorage();
+                await JsRuntime.Utils().ClearAllStorage();
+            }
         }
     }
 }

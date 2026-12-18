@@ -8,7 +8,7 @@
     <MudChipSet T="CountryIndexItem" SelectedValue="@Value" SelectedValueChanged="ValueChanged" CheckMark="true" SelectionMode="@SelectionMode.SingleSelection">
         @foreach (var item in ctx.Countries ?? new HashSet<CountryIndexItem>())
         {
-            <MudChip T="CountryIndexItem" Size="AppStateStatic.Size" Value="@item" Variant="Variant.Outlined">
+            <MudChip T="CountryIndexItem" Value="@item" Variant="Variant.Outlined">
                 @item.CountryName
             </MudChip>
         }

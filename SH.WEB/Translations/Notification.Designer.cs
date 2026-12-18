@@ -22,7 +22,7 @@ namespace SH.WEB.Translations {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class Notification {
+    internal class Notification {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,7 +36,7 @@ namespace SH.WEB.Translations {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Resources.ResourceManager ResourceManager {
+        internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SH.WEB.Translations.Notification", typeof(Notification).Assembly);
@@ -51,7 +51,7 @@ namespace SH.WEB.Translations {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Globalization.CultureInfo Culture {
+        internal static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -61,9 +61,9 @@ namespace SH.WEB.Translations {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to AdBlocker detected. Please consider whitelisting our app to support us. Thank you!.
+        ///   Looks up a localized string similar to Ad blocker detected. Please consider adding our app to your allowlist to support us. Thank you!.
         /// </summary>
-        public static string AdBlockerDetected {
+        internal static string AdBlockerDetected {
             get {
                 return ResourceManager.GetString("AdBlockerDetected", resourceCulture);
             }
@@ -72,7 +72,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to This platform is still under development. Some modules may be partially functional or not yet implemented..
         /// </summary>
-        public static string Beta {
+        internal static string Beta {
             get {
                 return ResourceManager.GetString("Beta", resourceCulture);
             }
@@ -81,7 +81,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Explore our other amazing apps:.
         /// </summary>
-        public static string CheckOurApps {
+        internal static string CheckOurApps {
             get {
                 return ResourceManager.GetString("CheckOurApps", resourceCulture);
             }
@@ -90,61 +90,61 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to This action cannot be undone. Confirm deletion of this item?.
         /// </summary>
-        public static string ConfirmDelete {
+        internal static string ConfirmDelete {
             get {
                 return ResourceManager.GetString("ConfirmDelete", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to External Website Notice.
+        ///   Looks up a localized string similar to You are leaving {0} and opening an external website:.
         /// </summary>
-        public static string ExternalWebsiteNotice {
+        internal static string ExternalWebsiteMessage {
             get {
-                return ResourceManager.GetString("ExternalWebsiteNotice", resourceCulture);
+                return ResourceManager.GetString("ExternalWebsiteMessage", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Wait for news....
+        ///   Looks up a localized string similar to External Website Notice.
         /// </summary>
-        public static string FeatureUnavailableDescription {
+        internal static string ExternalWebsiteTitle {
+            get {
+                return ResourceManager.GetString("ExternalWebsiteTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stay tuned for updates..
+        /// </summary>
+        internal static string FeatureUnavailableDescription {
             get {
                 return ResourceManager.GetString("FeatureUnavailableDescription", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Under development.
+        ///   Looks up a localized string similar to This feature is currently under development..
         /// </summary>
-        public static string FeatureUnavailableMessage {
+        internal static string FeatureUnavailableMessage {
             get {
                 return ResourceManager.GetString("FeatureUnavailableMessage", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to This feature is still under development. Stay tuned for updates..
-        /// </summary>
-        public static string FeatureUnderDevelopment {
-            get {
-                return ResourceManager.GetString("FeatureUnderDevelopment", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No.
         /// </summary>
-        public static string No {
+        internal static string No {
             get {
                 return ResourceManager.GetString("No", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Operation cancelled!.
+        ///   Looks up a localized string similar to Operation canceled!.
         /// </summary>
-        public static string OperationCanceled {
+        internal static string OperationCanceled {
             get {
                 return ResourceManager.GetString("OperationCanceled", resourceCulture);
             }
@@ -153,7 +153,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Operation completed successfully!.
         /// </summary>
-        public static string OperationCompleted {
+        internal static string OperationCompleted {
             get {
                 return ResourceManager.GetString("OperationCompleted", resourceCulture);
             }
@@ -162,7 +162,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Operation in progress. Please wait....
         /// </summary>
-        public static string OperationProgress {
+        internal static string OperationProgress {
             get {
                 return ResourceManager.GetString("OperationProgress", resourceCulture);
             }
@@ -171,7 +171,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Premium Feature.
         /// </summary>
-        public static string PremiumFeature {
+        internal static string PremiumFeature {
             get {
                 return ResourceManager.GetString("PremiumFeature", resourceCulture);
             }
@@ -180,7 +180,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to UPDATE NOW.
         /// </summary>
-        public static string PWAUpdaterButton {
+        internal static string PWAUpdaterButton {
             get {
                 return ResourceManager.GetString("PWAUpdaterButton", resourceCulture);
             }
@@ -189,7 +189,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to A new version is available.
         /// </summary>
-        public static string PWAUpdaterText {
+        internal static string PWAUpdaterText {
             get {
                 return ResourceManager.GetString("PWAUpdaterText", resourceCulture);
             }
@@ -198,7 +198,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Invalid operation. Please try again..
         /// </summary>
-        public static string RenderControlInvalid {
+        internal static string RenderControlInvalid {
             get {
                 return ResourceManager.GetString("RenderControlInvalid", resourceCulture);
             }
@@ -207,16 +207,16 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Loading....
         /// </summary>
-        public static string RenderControlLoading {
+        internal static string RenderControlLoading {
             get {
                 return ResourceManager.GetString("RenderControlLoading", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Data not available.
+        ///   Looks up a localized string similar to No data to display.
         /// </summary>
-        public static string RenderControlNoData {
+        internal static string RenderControlNoData {
             get {
                 return ResourceManager.GetString("RenderControlNoData", resourceCulture);
             }
@@ -225,7 +225,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Description contains suspicious or spam-like content..
         /// </summary>
-        public static string SpamLike {
+        internal static string SpamLike {
             get {
                 return ResourceManager.GetString("SpamLike", resourceCulture);
             }
@@ -234,7 +234,7 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Version.
         /// </summary>
-        public static string Version {
+        internal static string Version {
             get {
                 return ResourceManager.GetString("Version", resourceCulture);
             }
@@ -243,16 +243,16 @@ namespace SH.WEB.Translations {
         /// <summary>
         ///   Looks up a localized string similar to Yes.
         /// </summary>
-        public static string Yes {
+        internal static string Yes {
             get {
                 return ResourceManager.GetString("Yes", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You must be logged in.
+        ///   Looks up a localized string similar to You must be logged in to continue..
         /// </summary>
-        public static string YouMustLogged {
+        internal static string YouMustLogged {
             get {
                 return ResourceManager.GetString("YouMustLogged", resourceCulture);
             }

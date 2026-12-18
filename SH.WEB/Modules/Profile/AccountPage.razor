@@ -51,15 +51,15 @@
                             </MudCardHeader>
                             <MudCardActions Style="align-self: center;">
                                 <MudTooltip Text="Manage">
-                                    <MudIconButton Icon="@Icons.Material.Filled.Settings" Size="AppStateStatic.Size" Variant="Variant.Filled" Class="me-2" Color="Color.Primary"
+                                    <MudIconButton Icon="@Icons.Material.Filled.Settings" Variant="Variant.Filled" Class="me-2" Color="Color.Primary"
                                                    Href="@($"/{Culture}/property/manage/{property.PropertyId}")" />
                                 </MudTooltip>
                                 <MudTooltip Text="Update">
-                                    <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="AppStateStatic.Size" Variant="Variant.Filled" Class="me-2" Color="Color.Primary"
+                                    <MudIconButton Icon="@Icons.Material.Filled.Edit" Variant="Variant.Filled" Class="me-2" Color="Color.Primary"
                                                    Href="@($"/{Culture}/property/update/{property.PropertyId}")" />
                                 </MudTooltip>
                                 <MudTooltip Text="Delete">
-                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="AppStateStatic.Size" Variant="Variant.Filled" Class="me-2" Color="Color.Error"
+                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Variant="Variant.Filled" Class="me-2" Color="Color.Error"
                                                    OnClick="@(() => Delete(property))" />
                                 </MudTooltip>
                             </MudCardActions>
