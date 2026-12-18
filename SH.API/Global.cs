@@ -1,7 +1,7 @@
 ﻿global using SH.API.Core;
 global using SH.API.Repository;
-global using SH.Shared.Core;
-global using SH.Shared.Core.Helper;
-global using SH.Shared.Core.Models;
-global using SH.Shared.Enums;
-global using SH.Shared.Models;
+global using SH.Common.Core;
+global using SH.Common.Core.Helper;
+global using SH.Common.Core.Models;
+global using SH.Common.Enums;
+global using SH.Common.Models;

@@ -3,10 +3,10 @@ using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.DependencyInjection;
 using SH.API.Core.Auth;
 using SH.API.Repository.Core;
-using SH.Shared.Core.Types;
-using SH.Shared.Models.Property;
-using SH.Shared.Requests;
-using static SH.Shared.Core.Helper.ImageHelper;
+using SH.Common.Core.Types;
+using SH.Common.Models.Property;
+using SH.Common.Requests;
+using static SH.Common.Core.Helper.ImageHelper;
 
 namespace SH.API.Functions.Auth;
 

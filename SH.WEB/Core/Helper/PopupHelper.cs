@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using MudBlazor;
-using SH.Shared.Models.Property;
+using SH.Common.Models.Property;
 using SH.WEB.Modules.Help;
 using SH.WEB.Modules.Profile;
 using SH.WEB.Modules.Subscription;

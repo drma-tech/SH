@@ -3,8 +3,8 @@ using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.DependencyInjection;
 using SH.API.Core.Auth;
 using SH.API.Repository.Core;
-using SH.Shared.Core.Types;
-using SH.Shared.Models.Property;
+using SH.Common.Core.Types;
+using SH.Common.Models.Property;
 
 namespace SH.API.Functions.Auth;
 

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Azure.Functions.Worker.Http;
 using SH.API.Core.Auth;
-using SH.Shared.Core.Types;
+using SH.Common.Core.Types;
 
 namespace SH.API.Repository.Core
 {

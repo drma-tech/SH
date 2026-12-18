@@ -3,9 +3,9 @@ using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
 using Microsoft.Extensions.DependencyInjection;
 using SH.API.Repository.Core;
-using SH.Shared.Core.Types;
-using SH.Shared.Models.Property;
-using SH.Shared.Requests;
+using SH.Common.Core.Types;
+using SH.Common.Models.Property;
+using SH.Common.Requests;
 
 namespace SH.API.Functions.Public;
 

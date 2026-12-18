@@ -35,9 +35,9 @@
 		<PackageReference Include="Toolbelt.Blazor.PWA.Updater" Version="3.2.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<ProjectReference Include="..\SH.Shared\SH.Shared.csproj" />
+		<ProjectReference Include="..\SH.Common\SH.Common.csproj" />
 		<TrimmerRootAssembly Include="SH.WEB" />
-		<TrimmerRootAssembly Include="SH.Shared" />
+		<TrimmerRootAssembly Include="SH.Common" />
 	</ItemGroup>
 	<ItemGroup>
 		<ServiceWorker Include="wwwroot\service-worker.js" PublishedContent="wwwroot\service-worker.published.js" />

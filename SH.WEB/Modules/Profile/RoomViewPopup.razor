@@ -1,6 +1,6 @@
-﻿@using SH.Shared.Models.Property;
+﻿@using SH.Common.Models.Property;
 @using SH.WEB.Modules.Profile.Core
-@using TranslationRoom = SH.Shared.Translations.Model.Room;
+@using TranslationRoom = SH.Common.Translations.Model.Room;
 
 @inherits PageCore<RoomViewPopup>
 
@@ -8,7 +8,7 @@
 
 <MudDialog Style="width: 100%; max-height: 90vh;">
     <DialogContent>
-        <PageSectionComponent Title="@SH.Shared.Translations.Model.Property.About" Color="Color.Secondary">
+        <PageSectionComponent Title="@SH.Common.Translations.Model.Property.About" Color="Color.Secondary">
             <ExtraFragment>
                 <RenderControl T="RoomModel" State="RoomState" Context="room">
                     <MudGrid Spacing="@CssHelper.SpaceSmall">
@@ -41,7 +41,7 @@
                     <MudCard>
                         <MudCardContent>
                             <MudText Typo="Typo.h6" Color="Color.Tertiary">
-                                @SH.Shared.Translations.Model.Property.Description
+                                @SH.Common.Translations.Model.Property.Description
                             </MudText>
                             <MudText Typo="Typo.body1">
                                 @(room?.Description ?? "no description")
@@ -51,7 +51,7 @@
                 </RenderControl>
             </BodyFragment>
         </PageSectionComponent>
-        <PageSectionComponent Title="@SH.Shared.Translations.Model.Property.Details" Color="Color.Secondary">
+        <PageSectionComponent Title="@SH.Common.Translations.Model.Property.Details" Color="Color.Secondary">
             <BodyFragment>
                 <RenderControl T="RoomModel" State="RoomState" Context="room">
                     <MudGrid Spacing="@CssHelper.SpaceSmall">
@@ -151,7 +151,7 @@
                 <RenderControl T="RoomModel" State="RoomState" Context="room">
                     @foreach (var item in room.Costs)
                     {
-                        @if (item.Type == SH.Shared.Enums.PaymentType.Custom)
+                        @if (item.Type == SH.Common.Enums.PaymentType.Custom)
                         {
                             <MudChip T="ChargeModel" Value="@item" Color="Color.Primary">
                                 @($"{item.CustomName} ({item.Frequency.GetFieldSettings().Name}: {room.Currency.ToString()} {item.Amount:N2})")

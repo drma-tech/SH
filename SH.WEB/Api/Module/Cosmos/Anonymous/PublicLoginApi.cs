@@ -1,4 +1,4 @@
-﻿using SH.Shared.Models.Auth;
+﻿using SH.Common.Models.Auth;
 using SH.WEB.Api.Core;
 
 namespace SH.WEB.Api.Module.Cosmos.Anonymous

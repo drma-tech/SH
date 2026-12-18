@@ -1,8 +1,8 @@
 ﻿@page "/{culture}/property/add/{propertyId}"
 @page "/{culture}/property/update/{propertyId}"
 
-@using SH.Shared.Models.Property
-@using TranslationProperty = SH.Shared.Translations.Model.Property;
+@using SH.Common.Models.Property
+@using TranslationProperty = SH.Common.Translations.Model.Property;
 @inherits PageParameterCore<PropertyPage>
 
 @inject PrincipalApi PrincipalApi
@@ -116,9 +116,9 @@
             <ActionsFragment>
                 <MudToolBar Gutters="false" WrapContent="true">
                     <FieldSelect Name="@TranslationProperty.Facility" TEnum="PropertyFacility" TValue="PropertyFacility?" @bind-SelectedValue="@PropertyFacility" Style="width: 200px;"
-                                 Filter="@((p) => property.Facilities.All(f => f.Facility != p.Value || f.Facility== SH.Shared.Enums.PropertyFacility.Custom))"></FieldSelect>
+                                 Filter="@((p) => property.Facilities.All(f => f.Facility != p.Value || f.Facility== SH.Common.Enums.PropertyFacility.Custom))"></FieldSelect>
                     <FieldText Name="@TranslationProperty.Name" @bind-Value="@PropertyFacilityCustomName" CssClass="ms-2" Style="width: 200px;"
-                               Visible="@(PropertyFacility == SH.Shared.Enums.PropertyFacility.Custom)"></FieldText>
+                               Visible="@(PropertyFacility == SH.Common.Enums.PropertyFacility.Custom)"></FieldText>
                     <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Primary" Class="ms-2" OnClick="AddFacility"
                                Disabled="@(!PropertyFacility.HasValue)">
                         @Translations.Button.Add
@@ -129,7 +129,7 @@
                 <RenderControl State="FacilitiesState">
                     @foreach (var item in property.Facilities)
                     {
-                        @if (item.Facility == SH.Shared.Enums.PropertyFacility.Custom)
+                        @if (item.Facility == SH.Common.Enums.PropertyFacility.Custom)
                         {
                             <MudChip T="PropertyFacilityModel" Value="@item" OnClose="RemoveFacility" Color="Color.Primary">
                                 @item.CustomName
@@ -150,9 +150,9 @@
             <ActionsFragment>
                 <MudToolBar Gutters="false" WrapContent="true">
                     <FieldSelect Name="@TranslationProperty.Amenity" TEnum="PropertyAmenity" TValue="PropertyAmenity?" @bind-SelectedValue="@PropertyAmenity" Style="width: 200px;"
-                                 Filter="@((p) => property.Amenities.All(a => a.Amenity != p.Value|| a.Amenity == SH.Shared.Enums.PropertyAmenity.Custom))"></FieldSelect>
+                                 Filter="@((p) => property.Amenities.All(a => a.Amenity != p.Value|| a.Amenity == SH.Common.Enums.PropertyAmenity.Custom))"></FieldSelect>
                     <FieldText Name="@TranslationProperty.Name" @bind-Value="@PropertyAmenityCustomName" CssClass="ms-2" Style="width: 200px;"
-                               Visible="@(PropertyAmenity == SH.Shared.Enums.PropertyAmenity.Custom)"></FieldText>
+                               Visible="@(PropertyAmenity == SH.Common.Enums.PropertyAmenity.Custom)"></FieldText>
                     <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Primary" Class="ms-2" OnClick="AddAmenity"
                                Disabled="@(!PropertyAmenity.HasValue)">
                         @Translations.Button.Add
@@ -163,7 +163,7 @@
                 <RenderControl State="AmenitiesState">
                     @foreach (var item in property.Amenities)
                     {
-                        @if (item.Amenity == SH.Shared.Enums.PropertyAmenity.Custom)
+                        @if (item.Amenity == SH.Common.Enums.PropertyAmenity.Custom)
                         {
                             <MudChip T="PropertyAmenityModel" Value="@item" OnClose="RemoveAmenity" Color="Color.Primary">
                                 @item.CustomName

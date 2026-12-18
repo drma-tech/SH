@@ -5,7 +5,7 @@ namespace SH.WEB.Modules.Help
 {
     public partial class HelpCenterPage
     {
-        private SH.Shared.Enums.Platform? CurrentPlatform;
+        private SH.Common.Enums.Platform? CurrentPlatform;
         private bool DarkMode;
 
         protected override async Task OnAfterRenderAsync(bool firstRender)

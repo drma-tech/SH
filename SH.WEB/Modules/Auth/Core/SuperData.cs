@@ -1,4 +1,4 @@
-﻿using SH.Shared.Models.Auth;
+﻿using SH.Common.Models.Auth;
 
 namespace SH.WEB.Modules.Auth.Core
 {

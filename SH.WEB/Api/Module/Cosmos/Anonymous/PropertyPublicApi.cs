@@ -1,5 +1,5 @@
-﻿using SH.Shared.Models.Property;
-using SH.Shared.Requests;
+﻿using SH.Common.Models.Property;
+using SH.Common.Requests;
 using SH.WEB.Api.Core;
 
 namespace SH.WEB.Api.Module.Cosmos.Anonymous;

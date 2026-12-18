@@ -1,6 +1,6 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using SH.Shared.Models.Subscription;
+using SH.Common.Models.Subscription;
 using Stripe.Checkout;
 using System.Net;
 

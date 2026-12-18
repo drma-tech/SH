@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Components;
-using SH.Shared.Models.Auth;
-using SH.Shared.Models.Subscription;
+using SH.Common.Models.Auth;
+using SH.Common.Models.Subscription;
 
 namespace SH.WEB.Modules.Subscription
 {

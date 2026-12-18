@@ -2,7 +2,7 @@
 using Microsoft.Azure.Cosmos.Linq;
 using Microsoft.Extensions.Logging;
 using SH.API.Repository.Core;
-using SH.Shared.Core.Types;
+using SH.Common.Core.Types;
 using System.Linq.Expressions;
 
 namespace SH.API.Repository;

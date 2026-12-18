@@ -1,8 +1,8 @@
-﻿using SH.Shared.Models.Auth;
-using SH.Shared.Models.Index;
-using SH.Shared.Models.Property;
-using SH.Shared.Models.Subscription;
-using SH.Shared.Requests;
+﻿using SH.Common.Models.Auth;
+using SH.Common.Models.Index;
+using SH.Common.Models.Property;
+using SH.Common.Models.Subscription;
+using SH.Common.Requests;
 using System.Text.Json.Serialization;
 
 namespace SH.WEB.Core.Context

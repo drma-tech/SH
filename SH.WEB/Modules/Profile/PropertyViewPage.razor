@@ -1,8 +1,8 @@
 ﻿@page "/{culture}/property/view/{propertyId}"
 
-@using SH.Shared.Models.Property
+@using SH.Common.Models.Property
 @using SH.WEB.Modules.Profile.Core
-@using TranslationProperty = SH.Shared.Translations.Model.Property;
+@using TranslationProperty = SH.Common.Translations.Model.Property;
 @inherits PageParameterCore<PropertyViewPage>
 
 @inject PrincipalApi PrincipalApi
@@ -38,7 +38,7 @@
     </ActionsFragment>
 </PageSectionComponent>
 
-<PageSectionComponent Title="@SH.Shared.Translations.Model.Property.About" Color="Color.Secondary">
+<PageSectionComponent Title="@SH.Common.Translations.Model.Property.About" Color="Color.Secondary">
     <BodyFragment>
         <RenderControl T="PropertyModel" State="PropertyState" Context="property">
             <MudGrid Spacing="@CssHelper.SpaceSmall">
@@ -46,7 +46,7 @@
                     <MudCard>
                         <MudCardContent>
                             <MudText Typo="Typo.h6" Color="Color.Tertiary">
-                                @SH.Shared.Translations.Model.Property.Description
+                                @SH.Common.Translations.Model.Property.Description
                             </MudText>
                             <MudText Typo="Typo.body1">
                                 @(property?.Description ?? "no description")
@@ -58,7 +58,7 @@
                     <MudCard>
                         <MudCardContent>
                             <MudText Typo="Typo.h6" Color="Color.Tertiary">
-                                @SH.Shared.Translations.Model.Property.LocationDesc
+                                @SH.Common.Translations.Model.Property.LocationDesc
                             </MudText>
                             <MudText Typo="Typo.body1">
                                 @(property?.LocationDesc ?? "no location description")
@@ -71,7 +71,7 @@
     </BodyFragment>
 </PageSectionComponent>
 
-<PageSectionComponent Title="@SH.Shared.Translations.Model.Property.Details" Color="Color.Secondary">
+<PageSectionComponent Title="@SH.Common.Translations.Model.Property.Details" Color="Color.Secondary">
     <BodyFragment>
         <RenderControl T="PropertyModel" State="PropertyState" Context="property">
             <MudGrid Spacing="@CssHelper.SpaceSmall">
@@ -167,7 +167,7 @@
     </BodyFragment>
 </PageSectionComponent>
 
-<PageSectionComponent Title="@SH.Shared.Translations.Model.Property.Reviews" Color="Color.Secondary">
+<PageSectionComponent Title="@SH.Common.Translations.Model.Property.Reviews" Color="Color.Secondary">
     <BodyFragment>
         <RenderControl State="ReviewsState" Context="reviews">
             <Slider List="@reviews" Context="review">

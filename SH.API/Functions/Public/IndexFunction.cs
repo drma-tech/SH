@@ -1,7 +1,7 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using SH.Shared.Core.Types;
-using SH.Shared.Models.Index;
+using SH.Common.Core.Types;
+using SH.Common.Models.Index;
 
 namespace SH.API.Functions.Public;
 

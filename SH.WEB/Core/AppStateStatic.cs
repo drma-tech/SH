@@ -1,7 +1,7 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using MudBlazor;
-using SH.Shared.Models.Auth;
+using SH.Common.Models.Auth;
 using System.Security.Claims;
 
 namespace SH.WEB.Core;

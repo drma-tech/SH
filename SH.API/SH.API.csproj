@@ -31,7 +31,7 @@
 		<PackageReference Include="Stripe.net" Version="53.3.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<ProjectReference Include="..\SH.Shared\SH.Shared.csproj" />
+		<ProjectReference Include="..\SH.Common\SH.Common.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<None Update="host.json">

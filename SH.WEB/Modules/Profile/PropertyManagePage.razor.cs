@@ -1,8 +1,8 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Components;
-using SH.Shared.Models.Property;
-using SH.Shared.Models.Property.Core;
-using SH.Shared.Translations.Model;
+using SH.Common.Models.Property;
+using SH.Common.Models.Property.Core;
+using SH.Common.Translations.Model;
 using SH.WEB.Api.Module.Cosmos.Authenticated;
 
 namespace SH.WEB.Modules.Profile

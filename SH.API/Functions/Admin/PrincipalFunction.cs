@@ -2,8 +2,8 @@ using Clerk.BackendAPI;
 using Clerk.BackendAPI.Models.Operations;
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Azure.Functions.Worker.Http;
-using SH.Shared.Core.Types;
-using SH.Shared.Models.Auth;
+using SH.Common.Core.Types;
+using SH.Common.Models.Auth;
 
 namespace SH.API.Functions.Admin;
 

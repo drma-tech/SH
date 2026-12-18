@@ -2,9 +2,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 using MudBlazor;
 using MudBlazor.Utilities;
-using SH.Shared.Models.Property;
-using SH.Shared.Models.Property.Core;
-using SH.Shared.Requests;
+using SH.Common.Models.Property;
+using SH.Common.Models.Property.Core;
+using SH.Common.Requests;
 
 namespace SH.WEB.Modules.Profile
 {

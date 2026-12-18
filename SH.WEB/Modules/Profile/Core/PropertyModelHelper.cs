@@ -1,4 +1,4 @@
-﻿using SH.Shared.Models.Property;
+﻿using SH.Common.Models.Property;
 
 namespace SH.WEB.Modules.Profile.Core
 {

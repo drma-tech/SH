@@ -1,8 +1,8 @@
 ﻿@page "/{culture}/room/add/{propertyId}/{roomId}"
 @page "/{culture}/room/update/{propertyId}/{roomId}"
 
-@using SH.Shared.Models.Property
-@using TranslationRoom = SH.Shared.Translations.Model.Room;
+@using SH.Common.Models.Property
+@using TranslationRoom = SH.Common.Translations.Model.Room;
 @inherits PageParameterCore<RoomPage>
 
 @inject PrincipalApi PrincipalApi
@@ -59,7 +59,7 @@
                                  Filter="@((p)=>room.Facilities.All(f => f.Facility != p.Value))"></FieldSelect>
                     <FieldGroup Name="@TranslationRoom.AccessType" TEnum="AccessType" @bind-SelectedValue="RoomFacilityAccess" CssClass="ms-2" Style="width: 300px;"></FieldGroup>
                     <FieldText Name="@TranslationRoom.Name" @bind-Value="@RoomFacilityCustomName" CssClass="ms-2" Style="width: 200px;"
-                               Visible="@(RoomFacility == SH.Shared.Enums.RoomFacility.Custom)"></FieldText>
+                               Visible="@(RoomFacility == SH.Common.Enums.RoomFacility.Custom)"></FieldText>
                     <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Primary" Class="ms-2" OnClick="AddFacility"
                                Disabled="@(!RoomFacility.HasValue)">
                         @Translations.Button.Add
@@ -70,7 +70,7 @@
                 <RenderControl State="ActionsFacilities">
                     @foreach (var item in room.Facilities)
                     {
-                        @if (item.Facility == SH.Shared.Enums.RoomFacility.Custom)
+                        @if (item.Facility == SH.Common.Enums.RoomFacility.Custom)
                         {
                             <MudChip T="RoomFacilityModel" Value="@item" OnClose="RemoveFacility" Color="Color.Primary">
                                 @($"{item.CustomName} ({item.AccessType.GetFieldSettings().Name})")
@@ -93,7 +93,7 @@
                     <FieldSelect Name="@TranslationRoom.Amenity" TEnum="RoomAmenity" TValue="RoomAmenity?" @bind-SelectedValue="@RoomAmenity" Style="width: 250px;"
                                  Filter="@((p)=>room.Amenities.All(a => a.Amenity != p.Value))"></FieldSelect>
                     <FieldText Name="@TranslationRoom.Name" @bind-Value="@RoomAmenityCustomName" CssClass="ms-2" Style="width: 200px;"
-                               Visible="@(RoomAmenity == SH.Shared.Enums.RoomAmenity.Custom)"></FieldText>
+                               Visible="@(RoomAmenity == SH.Common.Enums.RoomAmenity.Custom)"></FieldText>
                     <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Primary" Class="ms-2" OnClick="AddAmenity"
                                Disabled="@(!RoomAmenity.HasValue)">
                         @Translations.Button.Add
@@ -104,7 +104,7 @@
                 <RenderControl State="ActionsAmenities">
                     @foreach (var item in room.Amenities)
                     {
-                        @if (item.Amenity == SH.Shared.Enums.RoomAmenity.Custom)
+                        @if (item.Amenity == SH.Common.Enums.RoomAmenity.Custom)
                         {
                             <MudChip T="RoomAmenityModel" Value="@item" OnClose="RemoveAmenity" Color="Color.Primary">
                                 @item.CustomName
@@ -128,7 +128,7 @@
                                  Filter="@((p)=>room.Services.All(s => s.Service != p.Value))"></FieldSelect>
                     <FieldGroup Name="@TranslationRoom.Price" TEnum="RoomServicePrice" @bind-SelectedValue="RoomServicePrice" CssClass="ms-2" Style="width: 300px;"></FieldGroup>
                     <FieldText Name="@TranslationRoom.Name" @bind-Value="@RoomServiceCustomName" CssClass="ms-2" Style="width: 200px;"
-                               Visible="@(RoomService == SH.Shared.Enums.RoomService.Custom)"></FieldText>
+                               Visible="@(RoomService == SH.Common.Enums.RoomService.Custom)"></FieldText>
                     <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Primary" Class="ms-2" OnClick="AddService"
                                Disabled="@(!RoomService.HasValue)">
                         @Translations.Button.Add
@@ -139,7 +139,7 @@
                 <RenderControl State="ActionsServices">
                     @foreach (var item in room.Services)
                     {
-                        @if (item.Service == SH.Shared.Enums.RoomService.Custom)
+                        @if (item.Service == SH.Common.Enums.RoomService.Custom)
                         {
                             <MudChip T="ServiceModel" Value="@item" OnClose="RemoveService" Color="Color.Primary">
                                 @($"{item.CustomName} ({item.Price.GetFieldSettings().Name})")
@@ -225,7 +225,7 @@
                                  Filter="@((p)=>room.Costs.All(s => s.Type != p.Value))"></FieldSelect>
                     <FieldSelect Name="@TranslationRoom.Interval" TEnum="PaymentInterval" TValue="PaymentInterval" @bind-SelectedValue="@Frequency" CssClass="me-2" Style="width: 220px;"></FieldSelect>
                     <FieldText Name="@TranslationRoom.Name" @bind-Value="@ChargeCustomName" CssClass="me-2" Style="width: 130px;"
-                               Visible="@(PaymentType == SH.Shared.Enums.PaymentType.Custom)"></FieldText>
+                               Visible="@(PaymentType == SH.Common.Enums.PaymentType.Custom)"></FieldText>
                     <FieldNumber T="decimal?" Name="@TranslationRoom.Amount" @bind-Value="@ChargeAmount" CssClass="me-2" Style="width: 100px;"></FieldNumber>
                     <MudButton StartIcon="@Icons.Material.Filled.Add" Variant="Variant.Filled" Color="Color.Primary" OnClick="AddCharge"
                                Disabled="@(!ChargeAmount.HasValue)">
@@ -237,7 +237,7 @@
                 <RenderControl State="ActionsCharges">
                     @foreach (var item in room.Costs)
                     {
-                        @if (item.Type == SH.Shared.Enums.PaymentType.Custom)
+                        @if (item.Type == SH.Common.Enums.PaymentType.Custom)
                         {
                             <MudChip T="ChargeModel" Value="@item" OnClose="RemoveCharge" Color="Color.Primary">
                                 @($"{item.CustomName} ({item.Frequency.GetFieldSettings().Name}: {room.Currency.ToString()} {item.Amount:N2})")

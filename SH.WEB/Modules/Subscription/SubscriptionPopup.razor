@@ -45,7 +45,7 @@
                 </MudGrid>
                 @if (Provider == PaymentProvider.Microsoft)
                 {
-                    if (Platform == SH.Shared.Enums.Platform.windows)
+                    if (Platform == SH.Common.Enums.Platform.windows)
                     {
                         <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Dense="true">
                             The Microsoft subscription option isn’t available yet. Stay tuned for updates!
@@ -60,7 +60,7 @@
                 }
                 else if (Provider == PaymentProvider.Apple)
                 {
-                    if (Platform == SH.Shared.Enums.Platform.ios)
+                    if (Platform == SH.Common.Enums.Platform.ios)
                     {
                         <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true" Class="@CssHelper.Build().Small("mb")">
                             Apple subscription is still in testing. If you run into any issues, please reach out via feedback or email. We’re happy to help.
@@ -77,7 +77,7 @@
                 }
                 else if (Provider == PaymentProvider.Google)
                 {
-                    if (Platform == SH.Shared.Enums.Platform.play)
+                    if (Platform == SH.Common.Enums.Platform.play)
                     {
                         <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Dense="true">
                             The Google subscription option isn’t available yet. Stay tuned for updates!
@@ -96,7 +96,7 @@
                 }
                 else if (Provider == PaymentProvider.Stripe)
                 {
-                    @if (Platform == SH.Shared.Enums.Platform.amazon)
+                    @if (Platform == SH.Common.Enums.Platform.amazon)
                     {
                         <MudAlert Severity="Severity.Warning" Variant="Variant.Outlined" Dense="true">
                             @($"Unfortunately, due to legal and policy restrictions, we are unable to offer our services in Amazon devices.")

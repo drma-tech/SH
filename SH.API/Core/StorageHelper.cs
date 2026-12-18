@@ -1,7 +1,7 @@
 ﻿using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using Microsoft.Extensions.Configuration;
-using static SH.Shared.Core.Helper.ImageHelper;
+using static SH.Common.Core.Helper.ImageHelper;
 
 namespace SH.API.Core;
 
